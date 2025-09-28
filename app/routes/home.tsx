@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { usersTable } from "../../db/schema";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -8,10 +8,19 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export function loader({ context }: Route.LoaderArgs) {
-  return { message: context.cloudflare.env.VALUE_FROM_CLOUDFLARE };
+export async function loader({ context }: Route.LoaderArgs) {
+  const test = await context.db.select().from(usersTable).all();
+  return { test };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  return <Welcome message={loaderData.message} />;
+  const { test } = loaderData;
+
+  return (
+    <div>
+      {test.map((value) => (
+        <div>{value.name}</div>
+      ))}
+    </div>
+  );
 }

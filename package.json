@@ -1,48 +1,57 @@
 {
-	"name": "react-router-starter-template",
-	"description": "Build a full-stack web application with React Router 7.",
-	"private": true,
-	"cloudflare": {
-		"label": "React Router Framework Starter",
-		"products": [
-			"Workers"
-		],
-		"categories": [
-			"storage"
-		],
-		"icon_urls": [
-			"https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/5ca0ca32-e897-4699-d4c1-6b680512f000/public"
-		],
-		"preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/bfdc2f85-e5c9-4c92-128b-3a6711249800/public",
-		"publish": true
-	},
-	"dependencies": {
-		"isbot": "5.1.26",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0",
-		"react-router": "7.6.3"
-	},
-	"devDependencies": {
-		"@cloudflare/vite-plugin": "1.7.5",
-		"@react-router/dev": "7.6.3",
-		"@tailwindcss/vite": "4.1.4",
-		"@types/node": "^24.0.4",
-		"@types/react": "^19.0.0",
-		"@types/react-dom": "^19.0.0",
-		"tailwindcss": "4.1.1",
-		"typescript": "5.8.3",
-		"vite": "^6.0.0",
-		"vite-tsconfig-paths": "5.1.4",
-		"wrangler": "^4.40.2"
-	},
-	"scripts": {
-		"build": "react-router build",
-		"cf-typegen": "wrangler types && react-router typegen",
-		"check": "tsc && react-router build && wrangler deploy --dry-run",
-		"deploy": "wrangler deploy",
-		"dev": "react-router dev",
-		"preview": "npm run build && vite preview",
-		"typecheck": "npm run typegen && tsc -b"
-	},
-	"type": "module"
+  "name": "calendar-app",
+  "description": "Build a full-stack web application with React Router 7.",
+  "private": true,
+  "cloudflare": {
+    "label": "React Router Framework Starter",
+    "products": [
+      "Workers"
+    ],
+    "categories": [
+      "storage"
+    ],
+    "icon_urls": [
+      "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/5ca0ca32-e897-4699-d4c1-6b680512f000/public"
+    ],
+    "preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/bfdc2f85-e5c9-4c92-128b-3a6711249800/public",
+    "publish": true
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^17.2.2",
+    "drizzle-orm": "^0.44.5",
+    "isbot": "5.1.26",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "7.6.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.7.5",
+    "@cloudflare/workers-types": "^4.20250927.0",
+    "@react-router/dev": "7.6.3",
+    "@tailwindcss/vite": "4.1.4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "drizzle-kit": "^0.31.5",
+    "tailwindcss": "4.1.1",
+    "tsx": "^4.20.6",
+    "typescript": "5.8.3",
+    "vite": "^6.0.0",
+    "vite-tsconfig-paths": "5.1.4",
+    "wrangler": "^4.40.2"
+  },
+  "scripts": {
+    "build": "react-router build",
+    "cf-typegen": "wrangler types && react-router typegen",
+    "check": "tsc && react-router build && wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "dev": "react-router dev",
+    "preview": "npm run build && vite preview",
+    "typecheck": "npm run typegen && tsc -b",
+    "db:studio": "drizzle-kit studio --config=drizzle.config.local.ts --port 5000",
+    "db:studio:prod": "drizzle-kit studio --config=drizzle.config.ts --port 5001"
+  },
+  "type": "module"
 }
